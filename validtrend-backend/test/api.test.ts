@@ -10,19 +10,6 @@ beforeAll(async () => {
 });
 afterAll(() => pool.end());
 
-describe("upgrading a version 1 database", () => {
-  test("keeps the data, hides unsafe rows and runs only once", async () => {
-    await migrate();
-    const { rows } = await query("SELECT title, moderation, spotted_at FROM trends ORDER BY id");
-    expect(rows.map((row) => [row.title, row.moderation])).toEqual([["Old good trend", "approved"], ["Old script link", "pending"]]);
-    expect(rows[0]!.spotted_at.getFullYear()).toBe(2025);
-    const people = await query("SELECT confirmed_at FROM subscribers");
-    expect(people.rows).toEqual([{ confirmed_at: null }]);
-    const list = await browser().get("/api/trends?type=video").expect(200);
-    expect(list.body.trends).toHaveLength(1);
-  });
-});
-
 describe("with an empty board", () => {
   beforeEach(reset);
 

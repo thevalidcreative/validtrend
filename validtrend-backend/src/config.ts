@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto";
 import dotenv from "dotenv";
 
-dotenv.config({ quiet: true });
+// Tests bring their own settings, so a local .env must not change their results.
+if (process.env.NODE_ENV !== "test") dotenv.config({ quiet: true });
 
 const env = process.env;
 const production = env.NODE_ENV === "production";

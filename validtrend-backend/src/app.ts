@@ -29,7 +29,8 @@ export function createApp(siteFolder = defaultSite) {
         frameAncestors: ["'none'"], upgradeInsecureRequests: https ? [] : null,
       },
     },
-    strictTransportSecurity: https,
+    // Only this host: other sites on the same domain are not ours to change.
+    strictTransportSecurity: https ? { includeSubDomains: false } : false,
   }));
 
   app.get("/healthz", async (_req, res) => {
@@ -96,6 +97,11 @@ export function createApp(siteFolder = defaultSite) {
         if (path.includes("/assets/")) res.set("Cache-Control", "public, max-age=31536000, immutable");
       },
     }));
+    // Pages name their script files, which change with every release, so browsers must check for a new page.
+    app.use((_req, res, next) => {
+      res.set("Cache-Control", "no-cache");
+      next();
+    });
     // Link previews do not run JavaScript, so trend pages get their title and card here.
     app.get("/t/:id", async (req, res) => {
       const id = /^\d{1,9}(?=-|$)/.exec(req.params.id)?.[0];
