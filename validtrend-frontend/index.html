@@ -1,13 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/validtrend.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>ValidTrend</title>
+    <meta name="description" content="See which short-video trends are rising, peaking or fading, and where the data comes from.">
+    <meta name="theme-color" content="#0c1230" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="ValidTrend" href="/feed.xml" />
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>ValidTrend needs JavaScript. The RSS feed at /feed.xml works without it.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
