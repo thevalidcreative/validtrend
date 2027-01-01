@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValidTrend: see where a trend is heading</title>
+<meta name="description" content="A trend board for short-video creators. It shows whether a sound, format or topic is rising, peaking or fading, and how the score was made.">
+<link rel="canonical" href="https://validtrend.thevalidcreative.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://validtrend.thevalidcreative.com/">
+<meta property="og:title" content="ValidTrend: see where a trend is heading">
+<meta property="og:description" content="A trend board for short-video creators. It shows whether a sound, format or topic is rising, peaking or fading, and how the score was made.">
+<meta property="og:image" content="https://validtrend.thevalidcreative.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1230">
+<link rel="icon" href="/icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<script type="module" src="/site.js"></script>
+<script type="module" src="/demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+<header class="wrap bar">
+<a class="name" href="/"><img src="/icon.png" alt="" width="32" height="32">ValidTrend</a>
+<nav aria-label="Main"><a class="opt" href="#get">Run your own</a><a class="opt" href="https://www.thevalidcreative.com/projects/validtrend">Case study</a><a href="https://github.com/thevalidcreative/validtrend">GitHub</a><button type="button" data-theme-button hidden aria-label="Use dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg></button></nav>
+</header>
+<div class="wrap hero">
+<div><h1>Catch it on the way up.</h1><p class="lead">ValidTrend shows short-video creators whether a sound, format or topic is rising or already fading, and explains every score.</p><p class="acts"><a class="btn" href="#get">Run your own</a><a class="btn line" href="https://github.com/thevalidcreative/validtrend">Source code</a></p></div>
+<section class="demo" aria-label="Try it">
+<div class="out">
+  <div><p class="stage" id="stage"></p><p class="soft small" id="means"></p></div>
+  <p class="score"><strong id="score"></strong><span class="soft"> of 100</span></p>
+</div>
+<svg class="curve" viewBox="0 0 600 150" role="img" aria-label="The five stages in order: new, rising, peaking, steady, fading"><path class="line" d="M8 128C90 128 130 118 190 74S270 16 304 16 372 48 420 60 540 92 592 122"/><g id="dots"></g></svg>
+<fieldset><legend>“Still hot” votes on each of the last eight days</legend><div class="days" id="days"></div></fieldset>
+<div class="pre" id="presets"><button type="button" data-v="1,1,2,1,2,5,9,18">Taking off</button><button type="button" data-v="2,2,3,5,9,16,19,19">At its height</button><button type="button" data-v="9,10,8,9,10,9,9,10">Steady</button><button type="button" data-v="3,8,18,20,14,9,5,3">Dying down</button></div>
+<dl class="parts" id="parts"></dl>
+<p class="note">This runs ValidTrend’s own scoring rules on votes you make up. First spotted eight days ago, and nobody has said “played out”.</p>
+</section>
+</div>
+</div>
+<main id="main">
+<section><div class="wrap show side"><div><h2>The whole board on one curve</h2><p>Each number is a trend. Its place on the curve tells you if there’s still time to film it. Filter by niche, country, platform or type.</p></div><figure class="shot"><img src="/img/board.webp" width="1800" height="1266" alt="The ValidTrend board: ten numbered trends placed along a curve from new to fading, with filters below." loading="lazy" decoding="async"><figcaption>The real app with its demo data, which it always labels.</figcaption></figure></div></section><section class="sunk"><div class="wrap"><div class="groups"><section class="group"><h2>Deciding what to film</h2><dl><div><dt>Five stages</dt><dd>New, rising, peaking, steady or fading, worked out from daily activity.</dd></div><div><dt>A score you can check</dt><dd>Interest, speed and freshness, each with the sentence behind it.</dd></div><div><dt>Ideas to start from</dt><dd>Every trend comes with prompts that suit its type and stage.</dd></div></dl></section><section class="group"><h2>Keeping up</h2><dl><div><dt>Watchlist</dt><dd>See what has moved since you saved it. No account needed.</dd></div><div><dt>Collections</dt><dd>Group trends and share them with a link.</dd></div><div><dt>Feeds</dt><dd>Follow any filter by RSS, or read it from the free API.</dd></div></dl></section><section class="group"><h2>Keeping it honest</h2><dl><div><dt>Named sources</dt><dd>Each item says where it came from and when it was updated.</dd></div><div><dt>A review queue</dt><dd>A moderator checks what people add before it appears.</dd></div><div><dt>Reports</dt><dd>A comment reported from three networks is hidden automatically.</dd></div></dl></section></div></div></section><section><div class="wrap show side flip"><div><h2>Open a trend and see the working</h2><p>The daily chart shows the shape. Beside it, the score is broken into its parts, so you can disagree with it for a good reason.</p></div><figure class="shot"><img src="/img/trend.webp" width="1800" height="1266" alt="A trend page with a rising daily chart and a score of 79 split into interest, speed and freshness." loading="lazy" decoding="async"></figure></div></section><section class="sunk"><div class="wrap"><h2>Where the data comes from</h2><dl class="rows"><div><dt>Creators</dt><dd>People add sounds, videos, hashtags, formats and topics, and vote on whether they’re still hot.</dd></div><div><dt>Wikipedia</dt><dd>Articles that many people suddenly look up, from Wikimedia’s open page view data.</dd></div><div><dt>YouTube</dt><dd>Its own chart of popular music, film and gaming videos, if you add a free key.</dd></div><div><dt>Not TikTok</dt><dd>Its terms forbid automated collection, so ValidTrend shows no TikTok counts and doesn’t pretend to.</dd></div></dl></div></section>
+<section id="get"><div class="wrap get"><div><h2>Run your own</h2><ol><li><h3>Install Node.js 22.18 and PostgreSQL 14, or newer</h3></li><li><h3>Start the server with demo data</h3><p>Set <code>DATABASE_URL</code> and <code>ADMIN_PASSWORD</code> in <code>.env</code> before the last two lines.</p><div class="code"><pre class="term"><code>git clone https://github.com/thevalidcreative/validtrend.git
+cd validtrend &amp;&amp; createdb validtrend
+cd validtrend-backend &amp;&amp; npm install
+cp .env.example .env
+npm run seed:demo
+npm run dev</code></pre><button type="button" data-copy hidden>Copy</button></div></li><li><h3>In a second terminal, start the site</h3><div class="code"><pre class="term"><code>cd validtrend/validtrend-frontend
+npm install
+npm run dev</code></pre><button type="button" data-copy hidden>Copy</button></div></li></ol></div><div><h2>Before you start</h2><div class="status small"><p><strong>There’s no public board to join yet.</strong> This page introduces the app, and you can run it yourself. To put it online, choose a host that keeps a server running. The <a href="https://github.com/thevalidcreative/validtrend#put-it-online">guide</a> lists the steps.</p><p>The code is open to read. No licence has been chosen yet, so ask before you reuse it.</p></div><h3 class="lh">What it doesn’t do</h3><ul class="limits small"><li>Votes have no accounts behind them. Limits slow cheating down but don’t stop it.</li><li>Wikipedia shows what people are curious about, not what works on video.</li><li>Clearing your cookies loses your watchlist.</li><li>The interface is in English only.</li></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div><p><strong>ValidTrend</strong> is made by <a href="https://www.thevalidcreative.com">The Valid Creative</a>.</p></div><nav aria-label="More projects"><ul><li><a href="https://www.thevalidcreative.com/projects/validflow">ValidFlow</a></li><li><a href="https://www.thevalidcreative.com/projects/validstart">ValidStart</a></li><li><a href="https://www.thevalidcreative.com/projects/validcheck">ValidCheck</a></li><li><a href="https://www.thevalidcreative.com/projects/validchat">ValidChat</a></li><li><a href="https://www.thevalidcreative.com/projects/validprompt">ValidPrompt</a></li><li><a href="https://www.thevalidcreative.com/projects/valid-social">Valid Social</a></li></ul></nav></div></footer>
+</body>
+</html>
