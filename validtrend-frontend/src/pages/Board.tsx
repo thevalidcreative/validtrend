@@ -22,13 +22,15 @@ export function Board() {
   const [open, setOpen] = useState(false);
   const { data, error, loading, reload, setData } = useApi<TrendList>(`/trends${params.size ? `?${params}` : ""}`);
 
-  const set = (key: string, value: string) =>
-    setParams((now) => {
-      if (value) now.set(key, value);
-      else now.delete(key);
-      if (key !== "page") now.delete("page");
-      return now;
-    }, { replace: key === "q", preventScrollReset: true });
+  const set = (key: string, value: string) => {
+    // The router redraws a little later than it changes the address. Starting from
+    // the address keeps a second quick change from undoing the first.
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    if (key !== "page") next.delete("page");
+    setParams(next, { replace: key === "q", preventScrollReset: true });
+  };
 
   const active = FILTERS.filter(([key]) => params.get(key));
   const narrowed = active.length > 0 || params.has("q") || params.has("status");

@@ -32,6 +32,20 @@ test("find a trend with search, filters and the wave", async ({ page, isMobile }
   await expect(page.getByLabel("Platform")).toHaveValue("");
 });
 
+test("two filter changes in quick succession both count", async ({ page }) => {
+  await page.goto("/?status=fading");
+  await expect(row(page, "#SlowSunday")).toBeVisible();
+  // Both happen before the page has time to redraw, as on a slow phone.
+  await page.evaluate(() => {
+    [...document.querySelectorAll("button[aria-pressed=true]")].find((button) => button.textContent.startsWith("Fading")).click();
+    const platform = [...document.querySelectorAll("label")].find((label) => label.textContent.startsWith("Platform")).querySelector("select");
+    platform.value = "youtube";
+    platform.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\/\?platform=youtube$/);
+  await expect(page.getByRole("heading", { name: "1 trend", exact: true })).toBeVisible();
+});
+
 test("open a trend, vote, comment, collect and share it", async ({ page, browser, isMobile }) => {
   await page.goto("/?q=rainy");
   await page.getByRole("link", { name: "Rainy window piano loop", exact: true }).click();
