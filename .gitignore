@@ -1,3 +1,7 @@
-/validtrend-backend/node_modules
-/validtrend-backend/.env
-/validtrend-frontend/node_modules
+node_modules/
+dist/
+.env
+.env.local
+test-results/
+playwright-report/
+*.log
