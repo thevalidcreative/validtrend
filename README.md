@@ -123,4 +123,10 @@ The bundled Archivo font is under the [SIL Open Font License](validtrend-backend
 
 ## Author
 
-[Valid](https://github.com/thevalidcode), also on [LinkedIn](https://www.linkedin.com/in/thevalidcode)
+Made by The Valid Creative.
+
+- This project: [validtrend.thevalidcreative.com](https://validtrend.thevalidcreative.com)
+- Portfolio: [thevalidcreative.com](https://www.thevalidcreative.com)
+- GitHub: [thevalidcreative](https://github.com/thevalidcreative)
+- LinkedIn: [thevalidcreative](https://www.linkedin.com/in/thevalidcreative)
+- X: [yovalidcreative](https://x.com/yovalidcreative)
